@@ -60,13 +60,12 @@
       <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       <div>
         <div class="state">השירות פעיל</div>
-        <div class="meta" id="checked">נבדק עכשיו</div>
+        <div class="meta" id="checked"></div>
       </div>
       <button class="edit" id="edit" title="החלפת קישור" aria-label="החלפת קישור"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
     </div>
     <dl>
-      <dt>ריצה אחרונה</dt><dd id="lastRun">—</dd>
-      <dt>מסירה אחרונה</dt><dd id="lastDelivery">—</dd>
+      <dt>בדיקה אוטומטית אחרונה</dt><dd id="lastRun">—</dd>
     </dl>
   </section>
 
@@ -74,7 +73,7 @@
 </main>
 
 <script>
-  // Design prototype. The page only wakes the user's own Apps Script web app and shows its plain-text answer.
+  // The page only wakes the user's own Apps Script web app and shows its plain-text answer.
   // Nothing is stored anywhere except the link, in this browser.
   const LINK = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,200}\/exec$/;
   const $ = id => document.getElementById(id);
@@ -83,28 +82,33 @@
     'unreachable': 'העותק לא ענה. ודאו שבפריסה נבחר "כולם" ושההרשאות אושרו.',
     'unexpected': 'הקישור הזה לא שייך למייל לפלאפון.'
   };
-  const demo = new URLSearchParams(location.search).get('demo');
+  const fmt = iso => {
+    if (!iso) return 'ממתינה לריצה הראשונה';
+    const d = new Date(iso), now = new Date();
+    const time = d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+    return d.toDateString() === now.toDateString() ? 'היום ' + time : d.toLocaleDateString('he-IL') + ' ' + time;
+  };
 
   function showStatus(info) {
     $('connect').style.display = 'none';
     $('status').classList.add('on');
-    $('lastRun').textContent = info.lastRun || '—';
-    $('lastDelivery').textContent = info.lastDelivery || '—';
+    $('lastRun').textContent = fmt(info.lastRun);
+    $('checked').textContent = 'נבדק ' + fmt(new Date().toISOString());
   }
 
   async function activate(link) {
-    if (demo) return { ok: true, lastRun: 'לפני דקה', lastDelivery: 'היום 09:42' };
-    const reply = await fetch(link + '?mtp=activate', { cache: 'no-store' });
+    let reply;
+    try { reply = await fetch(link + '?mtp=activate', { cache: 'no-store' }); } catch (e) { throw 'unreachable'; }
     if (!reply.ok) throw 'unreachable';
-    const text = (await reply.text()).slice(0, 400).trim();
-    if (!text.startsWith('mtp-ok')) throw 'unexpected';
-    return { ok: true };
+    const match = (await reply.text()).slice(0, 200).trim().match(/^mtp-ok:(started|active):(\S*)$/);
+    if (!match) throw 'unexpected';
+    return { state: match[1], lastRun: match[2] };
   }
 
   $('go').onclick = async () => {
     const link = $('link').value.trim();
     $('error').textContent = '';
-    if (!LINK.test(link) && !demo) { $('error').textContent = errors['invalid-link']; return; }
+    if (!LINK.test(link)) { $('error').textContent = errors['invalid-link']; return; }
     $('go').disabled = true;
     $('go').innerHTML = '<span class="spin"></span>';
     try {
@@ -121,7 +125,6 @@
   };
   $('edit').onclick = () => { $('status').classList.remove('on'); $('connect').style.display = ''; $('go').classList.remove('done'); $('go').disabled = false; $('go').textContent = 'הפעלה'; };
   $('link').value = localStorage.getItem('mtp-link') || '';
-  if (demo === 'active') showStatus({ lastRun: 'לפני דקה', lastDelivery: 'היום 09:42' });
 </script>
 </body>
 </html>
