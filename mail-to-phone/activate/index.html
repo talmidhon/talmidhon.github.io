@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מייל לפלאפון</title>
+<style>
+  :root { --ink:#16213a; --muted:#5d6a82; --line:#e3e8f1; --bg:#f6f8fc; --card:#fff; --brand:#176bda; --brand2:#7044da; --ok:#12805c; --err:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--ink); font:16px/1.5 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; display:flex; align-items:flex-start; justify-content:center; }
+  main { width:100%; max-width:440px; margin:12vh 20px 40px; }
+  header { display:flex; align-items:center; gap:14px; margin-bottom:28px; }
+  header svg { width:52px; height:52px; flex:none; }
+  h1 { margin:0; font-size:26px; font-weight:700; letter-spacing:-.2px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px; box-shadow:0 6px 24px rgba(25,60,136,.06); }
+  label { display:block; font-size:14px; color:var(--muted); margin-bottom:8px; }
+  input { width:100%; direction:ltr; text-align:left; font:inherit; font-size:15px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:#fbfcfe; color:var(--ink); outline:none; transition:border-color .15s, box-shadow .15s; }
+  input:focus { border-color:var(--brand); box-shadow:0 0 0 3px rgba(23,107,218,.15); background:#fff; }
+  button.primary { margin-top:16px; width:100%; height:48px; border:0; border-radius:12px; font:inherit; font-weight:600; font-size:16px; color:#fff; cursor:pointer; background:linear-gradient(90deg,var(--brand),var(--brand2)); display:flex; align-items:center; justify-content:center; transition:filter .15s, background .3s; }
+  button.primary:hover { filter:brightness(1.06); }
+  button.primary:disabled { cursor:default; }
+  button.primary.done { background:var(--ok); }
+  .spin { width:20px; height:20px; border:2.5px solid rgba(255,255,255,.4); border-top-color:#fff; border-radius:50%; animation:r .8s linear infinite; }
+  @keyframes r { to { transform:rotate(360deg); } }
+  .error { margin:12px 0 0; color:var(--err); font-size:14px; min-height:0; }
+  .error:empty { display:none; }
+  .status { display:none; }
+  .status.on { display:block; }
+  .row { display:flex; align-items:center; gap:12px; }
+  .dot { width:40px; height:40px; border-radius:50%; background:#e6f4ee; color:var(--ok); display:flex; align-items:center; justify-content:center; flex:none; }
+  .dot svg { width:22px; height:22px; }
+  .state { font-size:18px; font-weight:600; }
+  .meta { color:var(--muted); font-size:14px; }
+  dl { margin:20px 0 0; display:grid; grid-template-columns:auto 1fr; gap:10px 16px; font-size:14px; }
+  dt { color:var(--muted); }
+  dd { margin:0; }
+  .edit { background:none; border:0; padding:6px; margin-inline-start:auto; border-radius:8px; color:var(--muted); cursor:pointer; }
+  .edit:hover { background:var(--bg); color:var(--ink); }
+  .edit svg { width:18px; height:18px; display:block; }
+  footer { margin-top:18px; text-align:center; font-size:13px; color:var(--muted); }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="55 98 294 212" aria-hidden="true"><defs><linearGradient id="f" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#46E9EF"/><stop offset=".4" stop-color="#1DCAE8"/><stop offset=".72" stop-color="#176BDA"/><stop offset="1" stop-color="#7044DA"/></linearGradient><linearGradient id="e" x1="0%" y1="0%" x2="100%" y2="80%"><stop stop-color="#159DE0"/><stop offset="1" stop-color="#7044DA"/></linearGradient></defs><rect x="59" y="106" width="290" height="204" rx="30" fill="url(#e)"/><rect x="55" y="98" width="290" height="204" rx="30" fill="url(#f)"/><path d="M71 116L186 181Q200 189 214 181L329 116" stroke="#C0F8FF" stroke-width="8" fill="none" stroke-linecap="round"/><g fill="#fff"><rect x="152.5" y="235" width="11" height="24" rx="5.5"/><rect x="173.5" y="222.5" width="11" height="49" rx="5.5"/><rect x="194.5" y="212" width="11" height="70" rx="5.5"/><rect x="215.5" y="222.5" width="11" height="49" rx="5.5"/><rect x="236.5" y="235" width="11" height="24" rx="5.5"/></g></svg>
+    <h1>מייל לפלאפון</h1>
+  </header>
+
+  <section class="card" id="connect">
+    <label for="link">קישור ההפעלה של העותק שלך</label>
+    <input id="link" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+    <button class="primary" id="go">הפעלה</button>
+    <p class="error" id="error" role="alert"></p>
+  </section>
+
+  <section class="card status" id="status">
+    <div class="row">
+      <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div>
+        <div class="state">השירות פעיל</div>
+        <div class="meta" id="checked">נבדק עכשיו</div>
+      </div>
+      <button class="edit" id="edit" title="החלפת קישור" aria-label="החלפת קישור"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
+    </div>
+    <dl>
+      <dt>ריצה אחרונה</dt><dd id="lastRun">—</dd>
+      <dt>מסירה אחרונה</dt><dd id="lastDelivery">—</dd>
+    </dl>
+  </section>
+
+  <footer><a href="https://talmidhon.github.io/mail-to-phone/">מדריך ועזרה</a></footer>
+</main>
+
+<script>
+  // Design prototype. The page only wakes the user's own Apps Script web app and shows its plain-text answer.
+  // Nothing is stored anywhere except the link, in this browser.
+  const LINK = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,200}\/exec$/;
+  const $ = id => document.getElementById(id);
+  const errors = {
+    'invalid-link': 'זה לא קישור הפעלה. יש להדביק את הקישור שמסתיים ב-/exec.',
+    'unreachable': 'העותק לא ענה. ודאו שבפריסה נבחר "כולם" ושההרשאות אושרו.',
+    'unexpected': 'הקישור הזה לא שייך למייל לפלאפון.'
+  };
+  const demo = new URLSearchParams(location.search).get('demo');
+
+  function showStatus(info) {
+    $('connect').style.display = 'none';
+    $('status').classList.add('on');
+    $('lastRun').textContent = info.lastRun || '—';
+    $('lastDelivery').textContent = info.lastDelivery || '—';
+  }
+
+  async function activate(link) {
+    if (demo) return { ok: true, lastRun: 'לפני דקה', lastDelivery: 'היום 09:42' };
+    const reply = await fetch(link + '?mtp=activate', { cache: 'no-store' });
+    if (!reply.ok) throw 'unreachable';
+    const text = (await reply.text()).slice(0, 400).trim();
+    if (!text.startsWith('mtp-ok')) throw 'unexpected';
+    return { ok: true };
+  }
+
+  $('go').onclick = async () => {
+    const link = $('link').value.trim();
+    $('error').textContent = '';
+    if (!LINK.test(link) && !demo) { $('error').textContent = errors['invalid-link']; return; }
+    $('go').disabled = true;
+    $('go').innerHTML = '<span class="spin"></span>';
+    try {
+      const info = await activate(link);
+      localStorage.setItem('mtp-link', link);
+      $('go').classList.add('done');
+      $('go').textContent = '✓';
+      setTimeout(() => showStatus(info), 700);
+    } catch (code) {
+      $('error').textContent = errors[code] || errors.unreachable;
+      $('go').disabled = false;
+      $('go').textContent = 'הפעלה';
+    }
+  };
+  $('edit').onclick = () => { $('status').classList.remove('on'); $('connect').style.display = ''; $('go').classList.remove('done'); $('go').disabled = false; $('go').textContent = 'הפעלה'; };
+  $('link').value = localStorage.getItem('mtp-link') || '';
+  if (demo === 'active') showStatus({ lastRun: 'לפני דקה', lastDelivery: 'היום 09:42' });
+</script>
+</body>
+</html>
