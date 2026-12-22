@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <title>Talmidhon — Learning in motion</title>
+  <desc>A modern sculptural open book in cyan, blue and violet, with a white code symbol. Editable vector artwork on a transparent background.</desc>
+  <defs>
+    <linearGradient id="base" x1="167" y1="493" x2="811" y2="825" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#16BCE3"/><stop offset=".48" stop-color="#176BDA"/><stop offset="1" stop-color="#7044DA"/>
+    </linearGradient>
+    <linearGradient id="paperL" x1="167" y1="461" x2="512" y2="742" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C0F8FF"/><stop offset="1" stop-color="#48B9F1"/>
+    </linearGradient>
+    <linearGradient id="paperR" x1="841" y1="445" x2="519" y2="761" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E5D9FF"/><stop offset="1" stop-color="#9A8CEB"/>
+    </linearGradient>
+    <linearGradient id="left" x1="218" y1="276" x2="501" y2="724" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#46E9EF"/><stop offset=".34" stop-color="#1DCAE8"/><stop offset=".72" stop-color="#159DE0"/><stop offset="1" stop-color="#2168D6"/>
+    </linearGradient>
+    <linearGradient id="right" x1="857" y1="292" x2="523" y2="722" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C29BFF"/><stop offset=".34" stop-color="#9A73F6"/><stop offset=".69" stop-color="#7656E8"/><stop offset="1" stop-color="#424BCB"/>
+    </linearGradient>
+    <linearGradient id="edgeL" x1="170" y1="287" x2="478" y2="505" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CBFFFF" stop-opacity=".86"/><stop offset="1" stop-color="#A9F5FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edgeR" x1="867" y1="270" x2="542" y2="568" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3DEFF" stop-opacity=".8"/><stop offset="1" stop-color="#D7BAFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="crease" x1="478" y1="535" x2="548" y2="535" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#124FC0" stop-opacity="0"/><stop offset=".5" stop-color="#2542A5" stop-opacity=".44"/><stop offset="1" stop-color="#403EC0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="350" y1="418" x2="679" y2="587" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white"/><stop offset="1" stop-color="#E9EBFF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(248 305) rotate(52) scale(386 298)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#AEFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#AAFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="58" y="220" width="908" height="665" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="23" flood-color="#193C88" flood-opacity=".18"/>
+    </filter>
+    <filter id="glyphShadow" x="270" y="371" width="485" height="273" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1B399D" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <!-- A continuous cover gives the silhouette a soft, substantial edge. -->
+    <path d="M512 391C421 320 283 298 155 310C133 312 118 329 118 351V706C118 730 135 747 159 747C300 743 398 761 485 803C502 811 522 811 539 803C626 761 724 743 865 747C889 747 906 730 906 706V351C906 329 891 312 869 310C741 298 603 320 512 391Z" fill="url(#base)"/>
+    <!-- Two quiet paper edges add depth without fine detail. -->
+    <path d="M512 376C415 304 286 283 167 294C148 296 137 310 137 329V681C137 699 150 713 169 713C298 710 413 736 512 786V376Z" fill="url(#paperL)"/>
+    <path d="M512 376C609 304 738 283 857 294C876 296 887 310 887 329V681C887 699 874 713 855 713C726 710 611 736 512 786V376Z" fill="url(#paperR)"/>
+    <path d="M512 761C412 710 303 684 169 688" stroke="#F0FDFF" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/>
+    <path d="M512 761C612 710 721 684 855 688" stroke="#F5ECFF" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+    <!-- Broad curved surfaces remain readable at small icon sizes. -->
+    <path d="M512 356C425 284 294 247 183 257C163 259 152 273 152 293V648C152 668 165 681 185 680C313 674 423 699 512 754V356Z" fill="url(#left)"/>
+    <path d="M512 356C599 284 730 247 841 257C861 259 872 273 872 293V648C872 668 859 681 839 680C711 674 601 699 512 754V356Z" fill="url(#right)"/>
+    <path d="M512 356C425 284 294 247 183 257C163 259 152 273 152 293V648C152 668 165 681 185 680C313 674 423 699 512 754V356Z" fill="url(#glow)"/>
+    <path d="M157 641V293C157 277 166 265 184 263C293 253 420 288 506 359" stroke="url(#edgeL)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M518 359C604 288 731 253 840 263C858 265 867 277 867 293V641" stroke="url(#edgeR)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M478 331C490 339 502 347 512 356C522 347 534 339 548 331V734C536 740 524 747 512 754C500 747 489 740 478 734V331Z" fill="url(#crease)"/>
+    <!-- One uncomplicated code mark is the technology cue. -->
+    <g filter="url(#glyphShadow)" stroke="url(#ink)" stroke-width="33" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M376 432L306 491L376 555"/>
+      <path d="M648 432L718 491L648 555"/>
+      <path d="M552 411L472 586"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+[
+  {"slug": "mivtzar-naki", "repo": "MivtzarNaki", "text": "עדכון האנטיוירוס של Windows, גם למחשב בלי אינטרנט."},
+  {"slug": "tempo", "repo": "Tempo", "text": "ניקוי קבצים זמניים מהמחשב."},
+  {"slug": "hadar", "repo": "Hadar", "text": "התאמת תוכנות נפוצות לציבור החרדי."},
+  {"slug": "mitmachim-ext", "repo": "mitmachim-ext", "text": "תוסף לדפדפן שעושה סדר בנושאים שלא נקראו בפורום מתמחים טופ."},
+  {"slug": "acer-battery", "repo": "AcerChargeLimiter", "text": "עצירת הטעינה ב-80% במחשבי Acer, לשמירה על הסוללה."}
+]
